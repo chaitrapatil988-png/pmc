@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConferEase - Sponsor Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #000000;
+      --royal: #111111;
+      --gold: #E30042;
+      --gold-lt: #FF3366;
+      --white: #FFFFFF;
+      --gray: rgba(255, 255, 255, 0.6);
+      --light: #000000;
+      --text: #FFFFFF;
+      --radius: 16px;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: url('assets/dashboard.webp') center/cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(227,0,66,0.2) 150%);
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .nav-bar {
+      position: absolute; top: 0; left: 0; width: 100%; padding: 2rem 4rem; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    
+    .sponsor-container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      z-index: 10;
+      padding: 2rem;
+    }
+
+    .form-box {
+      width: 100%;
+      background: rgba(15, 15, 15, 0.6);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 4rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 40px rgba(227,0,66,0.1);
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-header { margin-bottom: 3rem; text-align: center; }
+    .form-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--white); margin-bottom: 1rem; font-weight: 700; letter-spacing: -1px; }
+    .form-header p { color: var(--gray); font-size: 1.15rem; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+    
+    .form-row { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .form-group { flex: 1; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 600; color: rgba(255,255,255,0.9); margin-bottom: .6rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
+      font-size: 1rem; font-family: inherit; transition: all .3s; background: rgba(0,0,0,0.4); color: #FFF;
+    }
+    .form-group select { 
+      appearance: none; cursor: pointer; 
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1.2em;
+    }
+    .form-group select option { background: #111; color: #FFF; }
+    
+    .form-group input:hover, .form-group select:hover, .form-group textarea:hover { background: rgba(0,0,0,0.6); border-color: rgba(255,255,255,0.25); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(227, 0, 66, 0.2); background: rgba(0,0,0,0.8); }
+    
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .tier-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .tier-card {
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 1.5rem; text-align: center;
+      cursor: pointer; transition: all 0.3s; background: rgba(0,0,0,0.4);
+    }
+    .tier-card:hover { border-color: rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); transform: translateY(-3px); }
+    .tier-card.selected { border-color: var(--gold); background: rgba(227,0,66,0.1); box-shadow: 0 0 20px rgba(227,0,66,0.2); }
+    .tier-card h4 { font-size: 1.2rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .tier-card.selected h4 { color: var(--gold-lt); }
+    .tier-card p { font-size: 0.9rem; color: var(--gray); font-weight: 600; }
+    
+    .btn-submit {
+      width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-lt)); color: #FFF; padding: 1.2rem; border: none;
+      border-radius: 12px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: all .3s;
+      margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem;
+      box-shadow: 0 10px 30px rgba(227,0,66,0.3);
+    }
+    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(227,0,66,0.4); }
+    
+    @media(max-width: 768px) {
+      .form-row { flex-direction: column; gap: 0; margin-bottom: 0; }
+      .form-group { margin-bottom: 1.5rem; }
+      .tier-options { grid-template-columns: 1fr; }
+      .form-box { padding: 2rem; }
+      .nav-bar { padding: 1.5rem; }
+    }
+  
+  h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .cta-title { color: var(--gold) !important; }
+</style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="index.html" style="text-decoration: none;">  <img src="assets/logo.webp" alt="Stackly Logo" style="height: 100px; border-radius: 6px;"></a>
+    <a href="index.html" style="display: inline-flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); text-decoration: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); transition: all 0.3s;" onmouseover="this.style.color='#FFF'; this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.4)';" onmouseout="this.style.color='rgba(255,255,255,0.7)'; this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.2)';">
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    </a>
+  </nav>
+
+  <div class="sponsor-container">
+    <div class="form-box">
+      <div class="form-header">
+        <h1>Sponsorship Application</h1>
+        <p>Join the world's most innovative companies in supporting premium global events. Tell us about your brand.</p>
+      </div>
+      
+      <form onsubmit="event.preventDefault(); alert('Application Submitted Successfully!'); window.location.href='index.html';">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" placeholder="Acme Corp" required>
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <select required>
+              <option value="" disabled selected>Select Industry</option>
+              <option value="tech">Technology</option>
+              <option value="health">Healthcare</option>
+              <option value="finance">Finance</option>
+              <option value="education">Education</option>
+              <option value="retail">Retail</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Person</label>
+            <input type="text" placeholder="Jane Doe" required pattern="[A-Za-z\\s]+" title="Only letters and spaces are allowed" oninput="this.value = this.value.replace(/[^A-Za-z\\s]/g, '')">
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" placeholder="jane@acme.com" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label>Select Sponsorship Tier</label>
+          <div class="tier-options">
+            <div class="tier-card" onclick="selectTier(this)">
+              <h4>Silver</h4>
+              <p>$10,000</p>
+            </div>
+            <div class="tier-card" onclick="selectTier(this)">
+              <h4>Gold</h4>
+              <p>$25,000</p>
+            </div>
+            <div class="tier-card" onclick="selectTier(this)">
+              <h4>Platinum</h4>
+              <p>$50,000+</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label>Target Audience / Objectives</label>
+          <textarea placeholder="Tell us what you're hoping to achieve by sponsoring our events..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Application →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function selectTier(element) {
+      document.querySelectorAll('.tier-card').forEach(card => card.classList.remove('selected'));
+      element.classList.add('selected');
+    }
+  </script>
+
+</body>
+</html>

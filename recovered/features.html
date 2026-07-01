@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features - ConferEase Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+  :root { 
+    --navy: #0A0A0A; /* Pure Dark Apple style */
+    --gold: #E8A020; 
+    --white: #FFFFFF; 
+    --gray: #888888; 
+    --light: #F5F5F7; /* Apple gray */
+    --text: #1D1D1F; 
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--navy); overflow-x: hidden; }
+
+  /* NAV */
+  nav { background: rgba(10,10,10,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 64px; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--white); color: var(--navy); border: none; padding: 0.5rem 1.2rem; border-radius: 99px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s; }
+  .nav-cta:hover { transform: scale(1.05); }
+
+  /* HERO */
+  .hero-section { height: 100vh; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); overflow: hidden; padding-top: 64px; }
+  .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2000&auto=format&fit=crop') center/cover; opacity: 0.4; z-index: -1; transform: scale(1.1); }
+  .hero-title { font-size: 6rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1.5rem; max-width: 1000px; line-height: 1.1; opacity: 0; transform: translateY(50px); }
+  .hero-sub { font-size: 1.5rem; color: var(--gray); max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(30px); }
+
+  /* TIMELINE SECTION */
+  .timeline-container { display: flex; padding: 10rem 5%; background: var(--white); color: var(--text); position: relative; }
+  .timeline-left { width: 40%; padding-right: 4rem; }
+  .timeline-right { width: 60%; }
+  
+  .timeline-title { font-size: 4rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 2rem; }
+  .timeline-desc { font-size: 1.2rem; color: var(--gray); line-height: 1.6; }
+
+  .timeline-step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; opacity: 0.2; transition: opacity 0.5s; }
+  .timeline-step.active { opacity: 1; }
+  
+  .step-number { font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 800; color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 1rem; }
+  .timeline-step h3 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .timeline-step p { font-size: 1.2rem; color: #555; line-height: 1.6; max-width: 500px; margin-bottom: 3rem; }
+  
+  .step-image { width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1); transform: translateY(30px); opacity: 0; }
+  .step-image img { width: 100%; display: block; transform: scale(1.1); transition: transform 0.5s; }
+  .timeline-step.active .step-image img { transform: scale(1); }
+
+  /* BENTO GRID SECTION */
+  .bento-section { padding: 10rem 5%; background: var(--light); color: var(--text); }
+  .bento-header { text-align: center; margin-bottom: 6rem; }
+  .bento-header h2 { font-size: 4.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .bento-header p { font-size: 1.4rem; color: var(--gray); max-width: 600px; margin: 0 auto; }
+
+  .bento-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; grid-auto-rows: 300px; }
+  .bento-item { background: var(--white); border-radius: 32px; padding: 3rem; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.03); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; display: flex; flex-direction: column; }
+  .bento-item:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.08); z-index: 10; }
+  
+  .bento-item.large { grid-column: span 2; grid-row: span 2; }
+  .bento-item.tall { grid-row: span 2; }
+  .bento-item.wide { grid-column: span 2; }
+
+  .bento-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+  .bento-item h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+  .bento-item p { font-size: 1.1rem; color: var(--gray); line-height: 1.5; }
+  
+  .bento-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.4s, transform 0.4s; z-index: 0; border-radius: 32px; }
+  .bento-item:hover .bento-bg { opacity: 0.15; transform: scale(1.05); }
+  .bento-content { position: relative; z-index: 1; }
+
+  /* CALL TO ACTION */
+  .cta-section { padding: 12rem 5%; text-align: center; background: var(--navy); color: var(--white); }
+  .cta-title { font-size: 5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 2rem; background: linear-gradient(to right, #fff, #999); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-btn { background: var(--white); color: var(--navy); padding: 1.5rem 3rem; font-size: 1.2rem; font-weight: 700; border-radius: 99px; text-decoration: none; display: inline-block; transition: transform 0.3s, box-shadow 0.3s; }
+  .cta-btn:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(255,255,255,0.2); }
+
+  @media(max-width: 1024px) {
+    .timeline-container { flex-direction: column; padding: 5rem 5%; }
+    .timeline-left { width: 100%; margin-bottom: 4rem; }
+    .timeline-right { width: 100%; }
+    .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .bento-item { grid-column: span 1 !important; grid-row: span 1 !important; min-height: 300px; }
+    .hero-title { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="conference-home.html" class="nav-logo">Confer<span>Ease</span></a>
+  <div class="nav-links">
+    <a href="conference-home.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+  </div>
+  <div style="display: flex; align-items: center; gap: 1.5rem;">
+    <a href="auth.html" style="color: var(--white); text-decoration: none; font-weight: 600; font-size: 0.95rem;">Log In</a>
+    <button class="nav-cta" onclick="window.location.href='auth.html'">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-section">
+  <div class="hero-bg" id="heroBg"></div>
+  <h1 class="hero-title" id="heroTitle">Everything you need.<br>Nothing you don't.</h1>
+  <p class="hero-sub" id="heroSub">A beautifully engineered suite of tools designed to make running world-class events feel completely effortless.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-container" id="timelineContainer">
+  <div class="timeline-left">
+    <div class="sticky-wrapper" id="stickyNav">
+      <h2 class="timeline-title">The Perfect Attendee Journey</h2>
+      <p class="timeline-desc">From the moment they register to the final post-event survey, ConferEase orchestrates every touchpoint with precision.</p>
+    </div>
+  </div>
+  
+  <div class="timeline-right">
+    
+    <div class="timeline-step step-1">
+      <div class="step-number">01</div>
+      <h3>Frictionless Ticketing</h3>
+      <p>Custom registration flows, tiered pricing, and instant QR code delivery. Completely white-labeled for your brand.</p>
+      <div class="step-image">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop" alt="Registration">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-2">
+      <div class="step-number">02</div>
+      <h3>Smart Schedule Builder</h3>
+      <p>Drag-and-drop agenda building. Auto-resolve conflicts, assign rooms, and instantly publish updates to the attendee mobile app.</p>
+      <div class="step-image">
+        <img src="https://images.unsplash.com/photo-1506784951206-3962ede7aa4c?q=80&w=1200&auto=format&fit=crop" alt="Schedule">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-3">
+      <div class="step-number">03</div>
+      <h3>Immersive Networking</h3>
+      <p>AI-powered matchmaking, 1-on-1 video rooms, and interactive sponsor booths to keep audiences engaged anywhere in the world.</p>
+      <div class="step-image">
+        <img src="https://images.unsplash.com/photo-1511578314322-379f0a104a93?q=80&w=1200&auto=format&fit=crop" alt="Networking">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-4">
+      <div class="step-number">04</div>
+      <h3>Deep Analytics</h3>
+      <p>Real-time heatmaps, drop-off rates, and sponsor ROI tracking. Prove the value of your event with gorgeous exportable reports.</p>
+      <div class="step-image">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Analytics">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BENTO GRID -->
+<div class="bento-section">
+  <div class="bento-header">
+    <h2>Venue & Logistics Suite</h2>
+    <p>Powerful tools running quietly in the background.</p>
+  </div>
+  
+  <div class="bento-grid">
+    
+    <div class="bento-item large bento-anim">
+      <div class="bento-bg" style="background-image: url('https://images.unsplash.com/photo-1577412647305-991150c7d163?q=80&w=1200&auto=format&fit=crop');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🏢</div>
+        <h3 style="font-size: 3rem; max-width: 400px; margin-bottom: 2rem;">Interactive Room Mapping.</h3>
+        <p style="font-size: 1.3rem; max-width: 400px;">Visual floor plans with capacity tracking, equipment inventory, and real-time occupancy monitoring.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim" style="background: #0A0A0A; color: white;">
+      <div class="bento-content">
+        <div class="bento-icon">🎫</div>
+        <h3>Badge Printing</h3>
+        <p style="color: #aaa;">Custom badge design with QR check-in integration. Bulk print or on-demand.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim" style="background: var(--gold); color: var(--navy);">
+      <div class="bento-content">
+        <div class="bento-icon">📧</div>
+        <h3>Email Campaigns</h3>
+        <p style="color: #333;">Drag-and-drop email builder with A/B testing and automated sequences.</p>
+      </div>
+    </div>
+
+    <div class="bento-item wide bento-anim">
+      <div class="bento-bg" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🎤</div>
+        <h3>Speaker Portal</h3>
+        <p>A self-serve hub for speakers to upload headshots, bios, and slide decks. Automatically syncs with your agenda.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim">
+      <div class="bento-content">
+        <div class="bento-icon">🏆</div>
+        <h3>Certificates</h3>
+        <p>Auto-generate and distribute digital certificates to attendees instantly post-event.</p>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-title">Run your best event yet.</h2>
+  <a href="auth.html" class="cta-btn">Start Building for Free</a>
+</div>
+
+<script>
+  // Ensure GSAP is loaded
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Hero Animations
+    gsap.to('#heroBg', {
+      scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: true },
+      y: 200, opacity: 0
+    });
+    
+    gsap.to('#heroTitle', { opacity: 1, y: 0, duration: 1.5, ease: 'power4.out', delay: 0.2 });
+    gsap.to('#heroSub', { opacity: 1, y: 0, duration: 1.5, ease: 'power4.out', delay: 0.4 });
+    
+    gsap.to(['#heroTitle', '#heroSub'], {
+      scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: true },
+      y: -150, opacity: 0
+    });
+
+    // 2. Timeline Pinning & Scroll Animation
+    // Pin the left side content
+    ScrollTrigger.matchMedia({
+      // Desktop only pinning
+      "(min-width: 1025px)": function() {
+        ScrollTrigger.create({
+          trigger: "#timelineContainer",
+          start: "top 10%",
+          end: "bottom 80%",
+          pin: "#stickyNav",
+        });
+      }
+    });
+
+    // Animate each timeline step
+    const steps = gsap.utils.toArray('.timeline-step');
+    steps.forEach((step, i) => {
+      // Step opacity
+      ScrollTrigger.create({
+        trigger: step,
+        start: "top 60%",
+        end: "bottom 40%",
+        toggleClass: "active",
+      });
+      
+      // Image slide up
+      gsap.to(step.querySelector('.step-image'), {
+        scrollTrigger: {
+          trigger: step,
+          start: "top 80%",
+          toggleActions: "play none none reverse"
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out'
+      });
+    });
+
+    // 3. Bento Grid Animation
+    gsap.utils.toArray('.bento-anim').forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        },
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        delay: i * 0.1,
+        ease: 'power3.out'
+      });
+    });
+    
+  } else {
+    console.warn("GSAP/ScrollTrigger not loaded. Animations disabled.");
+    // Fallback: make everything visible immediately
+    document.getElementById('heroTitle').style.opacity = 1;
+    document.getElementById('heroTitle').style.transform = 'none';
+    document.getElementById('heroSub').style.opacity = 1;
+    document.getElementById('heroSub').style.transform = 'none';
+    document.querySelectorAll('.timeline-step').forEach(s => s.classList.add('active'));
+    document.querySelectorAll('.step-image').forEach(s => { s.style.opacity = 1; s.style.transform = 'none'; });
+  }
+</script>
+</body>
+</html>

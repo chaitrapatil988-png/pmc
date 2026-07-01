@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Attendance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .certificate-wrapper {
+      padding: 40px;
+    }
+
+    .certificate-container {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 700px;
+      background-color: #F8F9FA;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+
+    /* Geometric Shapes */
+    .shape-gold-left {
+      position: absolute; inset: 0;
+      background: #EBB642;
+      clip-path: polygon(0 0, 30% 0, 8% 100%, 0 100%);
+      z-index: 1;
+    }
+    .shape-black-left {
+      position: absolute; inset: 0;
+      background: #2C2C2C;
+      clip-path: polygon(28% 0, 48% 0, 26% 100%, 6% 100%);
+      z-index: 2;
+      box-shadow: -10px 0 20px rgba(0,0,0,0.5); /* Clip path hides shadows, but keeping for reference */
+    }
+    .shape-gold-right {
+      position: absolute; inset: 0;
+      background: #EBB642;
+      clip-path: polygon(100% 55%, 100% 100%, 75% 100%);
+      z-index: 1;
+    }
+
+    /* Badge */
+    .badge {
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      z-index: 10;
+      width: 100px;
+      height: 100px;
+      background: #2C2C2C;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #EBB642;
+      padding: 6px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px dashed #EBB642;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #FFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Content Area */
+    .content-wrapper {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 65%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 4rem 2rem 0;
+      z-index: 5;
+    }
+
+    h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: -2px;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #EBB642;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .recipient-name {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+      margin-bottom: 2rem;
+      width: 80%;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.8;
+      max-width: 85%;
+      margin-bottom: 4rem;
+      font-weight: 400;
+    }
+    .description strong {
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      width: 80%;
+    }
+
+    .signature-block {
+      text-align: center;
+    }
+
+    .sig-line {
+      width: 180px;
+      border-bottom: 2px solid #1a1a1a;
+      margin-bottom: 10px;
+      height: 45px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #1a1a1a;
+    }
+    
+    .sig-title {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .certificate-container { min-height: 500px; }
+      .shape-gold-left { clip-path: polygon(0 0, 25% 0, 5% 100%, 0 100%); }
+      .shape-black-left { clip-path: polygon(23% 0, 40% 0, 20% 100%, 3% 100%); }
+      .content-wrapper { width: 75%; padding: 2rem; }
+      h1 { font-size: 3rem; }
+      .recipient-name { font-size: 2rem; }
+      .badge { width: 70px; height: 70px; top: 20px; left: 20px; }
+      .badge-inner { font-size: 0.5rem; }
+      .signatures { flex-direction: column; gap: 2rem; align-items: center; }
+    }
+  
+  h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .cta-title { color: var(--gold) !important; }
+</style>
+</head>
+<body>
+
+  <div class="certificate-wrapper">
+    <div class="certificate-container">
+      
+      <!-- Decorative Shapes -->
+      <div class="shape-gold-left"></div>
+      <div class="shape-black-left"></div>
+      <div class="shape-gold-right"></div>
+      
+      <!-- Premium Badge -->
+      <div class="badge">
+        <div class="badge-inner">
+          ★ ★ ★<br>PREMIUM<br>QUALITY
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content-wrapper">
+        
+        <h1>Certificate</h1>
+        <div class="subtitle">Of Attendance</div>
+        
+        <div class="recipient-name">Alex Johnson</div>
+        
+        <p class="description">
+          This certifies that the individual named above has successfully attended <strong>TechCon 2026</strong>. 
+          This event took place from November 14th to 16th, 2026, in Mumbai, India.
+        </p>
+
+        <div class="signatures">
+          <div class="signature-block">
+            <div class="sig-line">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/John_Hancock_signature.svg" style="height: 35px; opacity: 0.8;" alt="Signature">
+            </div>
+            <div class="sig-name">Sarah Jenkins</div>
+            <div class="sig-title">Event Director</div>
+          </div>
+          
+          <div class="signature-block">
+            <div class="sig-line">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Signature_of_George_Washington.svg" style="height: 30px; opacity: 0.8; margin-top: 5px;" alt="Signature">
+            </div>
+            <div class="sig-name">Raj Patel</div>
+            <div class="sig-title">Program Chair</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+
+</body>
+</html>

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features - ConferEase Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+  :root { 
+    --navy: #000000; /* Pure Dark Apple style */
+    --gold: #E30042; 
+    --white: #FFFFFF; 
+    --gray: #888888; 
+    --light: #F5F5F7; /* Apple gray */
+    --text: #1D1D1F; 
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--navy); overflow-x: hidden; }
+
+  /* NAV */
+  nav { background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 80px; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a, .nav-links a:visited, .nav-links a:active, .desktop-nav a, .nav-link-item, .nav-link-item:visited, .nav-link-item:active { outline: none;  color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1.1rem; font-weight: 500; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--white); color: var(--navy); border: none; padding: 0.5rem 1.2rem; border-radius: 99px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s; }
+  .nav-cta:hover { transform: scale(1.05); }
+
+  /* HERO */
+  .hero-section { height: 100vh; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); overflow: hidden; padding-top: 64px; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.75) 100%), url('assets/hero_real.webp') center/cover; z-index: -1; }
+  .hero-title { font-size: 4rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1.5rem; max-width: 1000px; line-height: 1.1; opacity: 0; transform: translateY(50px); }
+  .hero-sub { font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(30px); }
+
+  /* TIMELINE SECTION */
+  .timeline-container { display: flex; padding: 10rem 5%; background: var(--navy); color: var(--white); position: relative; }
+  .timeline-left { width: 40%; padding-right: 4rem; }
+  .sticky-wrapper { position: sticky; top: 120px; }
+  .timeline-right { width: 60%; }
+  
+  .timeline-title { font-size: 4rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 2rem; }
+  .timeline-desc { font-size: 1.2rem; color: var(--gray); line-height: 1.6; }
+
+  .timeline-step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; opacity: 0.2; transition: opacity 0.5s; }
+  .timeline-step.active { opacity: 1; }
+  
+  .step-number { font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 800; color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 1rem; }
+  .timeline-step h3 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; color: var(--white); }
+  .timeline-step p { font-size: 1.2rem; color: var(--gray); line-height: 1.6; max-width: 500px; margin-bottom: 3rem; }
+  
+  .step-image { max-width: 500px; width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); transform: translateY(30px); opacity: 0; border: 1px solid rgba(255,255,255,0.1); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .step-image img { width: 100%; display: block; transform: scale(1.1); transition: transform 0.5s; }
+  .timeline-step.active .step-image { opacity: 1; transform: translateY(0); }
+  .timeline-step.active .step-image img { transform: scale(1); }
+
+  /* BENTO GRID SECTION */
+  .bento-section { padding: 10rem 5%; background: var(--navy); color: var(--white); }
+  .bento-header { text-align: center; margin-bottom: 6rem; color: var(--white); }
+  .bento-header h2 { font-size: 4.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .bento-header p { font-size: 1.4rem; color: var(--gray); max-width: 600px; margin: 0 auto; }
+
+  .bento-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; grid-auto-rows: 300px; }
+  .bento-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 32px; padding: 3rem; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; display: flex; flex-direction: column; color: var(--white); }
+  .bento-item:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.3); z-index: 10; }
+  
+  .bento-item.large { grid-column: span 2; grid-row: span 2; }
+  .bento-item.tall { grid-row: span 2; }
+  .bento-item.wide { grid-column: span 2; }
+
+  .bento-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .bento-item h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .8rem; position: relative; z-index: 1; }
+  .bento-item p { font-size: 0.95rem; color: rgba(255,255,255,0.9); line-height: 1.6; position: relative; z-index: 1; }
+  
+  .bento-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.5; transition: opacity 0.4s, transform 0.4s; z-index: 0; border-radius: 32px; filter: grayscale(50%) brightness(0.6); }
+  .bento-item:hover .bento-bg { opacity: 0.8; filter: grayscale(0%) brightness(0.8); transform: scale(1.05); }
+  .bento-content { position: relative; z-index: 1; }
+
+  /* CALL TO ACTION */
+  .cta-section { padding: 12rem 5%; text-align: center; background: var(--navy); color: var(--white); }
+  .cta-title { font-size: 5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 2rem; background: linear-gradient(to right, #fff, #999); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-btn { background: var(--white); color: var(--navy); padding: 1.5rem 3rem; font-size: 1.2rem; font-weight: 700; border-radius: 99px; text-decoration: none; display: inline-block; transition: transform 0.3s, box-shadow 0.3s; }
+  .cta-btn:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(255,255,255,0.2); }
+
+  @media(max-width: 1024px) {
+    .timeline-container { flex-direction: column; padding: 5rem 5%; }
+    .timeline-left { width: 100%; margin-bottom: 4rem; }
+    .timeline-right { width: 100%; }
+    .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .bento-item { grid-column: span 1 !important; grid-row: span 1 !important; min-height: 300px; }
+    .hero-title { font-size: 4rem; }
+  }
+
+  /* FOOTER */
+  footer { background: #050505; padding: 6rem 5% 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; border-top: 1px solid rgba(255,255,255,0.05); }
+  .foot-col h4 { font-weight: 700; margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--white); }
+  .foot-col a { display: block; color: rgba(255,255,255,0.7); text-decoration: none; margin-bottom: 0.8rem; font-size: .95rem; transition: color .3s; }
+  .foot-col a:hover { color: var(--gold); }
+  .foot-bottom { text-align: center; padding-top: 3rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); font-size: .9rem; grid-column: 1 / -1; }
+
+  
+  @media (max-width: 900px) {
+    footer { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+  @media (max-width: 600px) {
+    footer { grid-template-columns: 1fr; }
+  }
+
+  /* ── GLOBAL MOBILE TYPOGRAPHY AND PADDING ── */
+  @media (max-width: 768px) {
+    h1, .hero-title, .cta-title { font-size: 2.5rem !important; line-height: 1.2 !important; }
+    h2, .section-title, .bento-header h2, .section-header h2 { font-size: 2rem !important; line-height: 1.2 !important; }
+    h3, .feat-body h3, .step-card h3 { font-size: 1.5rem !important; }
+    section { padding: 4rem 5% !important; }
+    .hero, .hero-section { padding-top: 8rem !important; padding-bottom: 4rem !important; }
+    .cta-banner, .cta-section { padding: 4rem 5% !important; margin: 2rem 5% !important; }
+    p { font-size: 1rem !important; }
+    .hero-sub { font-size: 1rem !important; margin-bottom: 2rem !important; }
+    .filter-bar { flex-direction: column; width: 100%; align-items: stretch; }
+    .filter-btn { text-align: center; }
+  }
+
+  /* ══════════ COMPREHENSIVE MOBILE FIX ══════════ */
+  @media (max-width: 900px) {
+    .desktop-nav, .desktop-actions { display: none !important; }
+    .mobile-menu-btn { display: block !important; }
+  }
+
+  @media (max-width: 768px) {
+    /* ── GLOBAL RESETS ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
+
+    /* ── TYPOGRAPHY ── */
+    h1, .hero-title, .cta-title { font-size: 2.2rem !important; line-height: 1.2 !important; word-break: break-word; }
+    h2, .section-title, .bento-header h2, .section-header h2 { font-size: 1.8rem !important; line-height: 1.2 !important; }
+    h3 { font-size: 1.3rem !important; }
+    p, .hero-sub { font-size: 1rem !important; }
+
+    /* ── NAV ── */
+    nav { padding: 0 4% !important; height: 60px !important; }
+    nav img[alt*="Logo"] { height: 90px !important; }
+
+    /* ── HERO ── */
+    .hero, .hero-section { 
+      flex-direction: column !important; 
+      padding: 6rem 5% 3rem !important; 
+      text-align: center !important;
+      min-height: auto !important;
+      height: auto !important;
+    }
+    .hero-text { text-align: center !important; }
+    .hero-btns { 
+      flex-direction: column !important; 
+      align-items: center !important; 
+      width: 100% !important; 
+      gap: 1rem !important; 
+    }
+    .hero-btns a, .hero-btns button { 
+      width: 100% !important; 
+      max-width: 300px !important; 
+      text-align: center !important; 
+      display: block !important;
+    }
+    .hero-image { 
+      text-align: center !important; 
+      margin-top: 2rem !important; 
+    }
+    .hero-image img { 
+      transform: none !important; 
+      max-width: 100% !important; 
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 3rem 5% !important; overflow-x: hidden !important; }
+
+    /* ── GRIDS ── */
+    .feat-grid, .test-grid, .cats-grid, .image-grid,
+    .bento-grid, .grid-3, .grid-2, .grid-4,
+    .pill-grid, .quote-grid { 
+      grid-template-columns: 1fr !important; 
+      gap: 1rem !important; 
+    }
+
+    /* ── BENTO ITEMS (features page) ── */
+    .bento-item {
+      grid-column: span 1 !important;
+      grid-row: span 1 !important;
+      min-height: 250px !important;
+    }
+
+    /* ── TIMELINE (features page) ── */
+    .timeline-container {
+      flex-direction: column !important;
+      padding: 3rem 5% !important;
+    }
+    .timeline-left {
+      width: 100% !important;
+      margin-bottom: 2rem !important;
+      position: relative !important;
+    }
+    .timeline-right {
+      width: 100% !important;
+    }
+
+    /* ── STATS ── */
+    .stats-grid { 
+      flex-direction: column !important; 
+      gap: 2rem !important; 
+      align-items: center !important; 
+    }
+    .stat-item .big { font-size: 2.5rem !important; }
+
+    /* ── STEPS ── */
+    .steps-track { 
+      flex-direction: column !important; 
+      align-items: center !important; 
+    }
+    .step-card { width: 100% !important; max-width: 100% !important; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner, .cta-section { 
+      padding: 3rem 5% !important; 
+      margin: 2rem 5% !important;
+      flex-direction: column !important;
+      text-align: center !important;
+    }
+    .cta-text { text-align: center !important; }
+
+    /* ── PRICING CARDS ── */
+    .pricing-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.5rem !important;
+    }
+    .pricing-card {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+
+    /* ── EVENT CARDS ── */
+    .event-card {
+      flex-direction: column !important;
+    }
+    .event-img {
+      width: 100% !important;
+      height: 200px !important;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      flex-direction: column !important;
+      width: 100% !important;
+      align-items: stretch !important;
+      gap: 0.5rem !important;
+    }
+    .filter-btn {
+      text-align: center !important;
+      width: 100% !important;
+    }
+
+    /* ── NEWSLETTER / FORMS ── */
+    .news-form { 
+      flex-direction: column !important; 
+      align-items: center !important; 
+    }
+    .news-form input { width: 100% !important; max-width: 100% !important; }
+    .news-form button { width: 100% !important; }
+
+    /* ── FOOTER ── */
+    footer { 
+      grid-template-columns: 1fr !important; 
+      padding: 3rem 5% 2rem !important; 
+      gap: 2rem !important; 
+    }
+    .foot-col { min-width: unset !important; }
+    .foot-bottom { 
+      grid-column: 1 !important; 
+    }
+    /* ── FOOTER CENTER MOBILE ── */
+    footer {
+      text-align: center !important;
+      justify-items: center !important;
+    }
+    .foot-col {
+      text-align: center !important;
+      align-items: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .foot-col p { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+    .foot-col div[style*="display: flex; gap: 1rem"] { justify-content: center !important; }
+    .global-footer-form { justify-content: center !important; }
+    .foot-bottom { text-align: center !important; }
+    /* ── FOOTER LOGO FIX ── */
+    .foot-col > a:first-child {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      margin-bottom: 1rem !important;
+      width: 100% !important;
+    }
+    .footer-logo {
+      height: 120px !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+      display: block !important;
+    }
+
+
+
+    /* ── ABOUT PAGE TEAM ── */
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 1rem !important;
+    }
+
+    /* ── CONTACT PAGE ── */
+    .contact-grid, .contact-container {
+      grid-template-columns: 1fr !important;
+      flex-direction: column !important;
+    }
+    .contact-form, .contact-info {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* ── MATRIX SECTION (pricing) ── */
+    .matrix-section {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .matrix-section table {
+      min-width: 600px !important;
+      font-size: 0.8rem !important;
+    }
+
+    /* ── MISC OVERFLOW FIXES ── */
+    img, video, iframe, canvas, svg { max-width: 100% !important; height: auto !important; }
+    .showcase-image img { border-radius: 12px !important; }
+
+    /* ── TRACK SCROLL ── */
+    .track-scroll-wrap { overflow: hidden !important; }
+
+    /* ── CTA BUTTONS ── */
+    .btn-primary, .btn-outline, .cta-btn {
+      width: 100% !important;
+      max-width: 300px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      display: block !important;
+      text-align: center !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1, .hero-title, .cta-title { font-size: 1.8rem !important; }
+    h2, .section-title { font-size: 1.5rem !important; }
+    section { padding: 2.5rem 4% !important; }
+    .hero, .hero-section { padding: 5rem 4% 2.5rem !important; }
+    nav { padding: 0 3% !important; }
+    nav img[alt*="Logo"] { height: 80px !important; }
+    .team-grid { grid-template-columns: 1fr !important; }
+    .stat-item .big { font-size: 2rem !important; }
+    footer { padding: 2rem 4% 1.5rem !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 80px; border-bottom: 1px solid rgba(255,255,255,0.1); font-family: 'Inter', sans-serif;">
+  <a href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #FFF; text-decoration: none; font-weight: 700; letter-spacing: -0.5px;">  <img src="assets/logo.webp" alt="Stackly Logo" style="height: 100px; border-radius: 6px; margin-right: 8px; vertical-align: middle;"></a>
+  
+  <div class="desktop-nav" style="display: flex; gap: 2.5rem; align-items: center;">
+    <a href="index.html" class="nav-link-item">Home</a>
+    <a href="features.html" class="nav-link-item">Features</a>
+    <a href="pricing.html" class="nav-link-item">Pricing</a>
+    <a href="events.html" class="nav-link-item">Events</a>
+    <a href="about.html" class="nav-link-item">About</a>
+    <a href="contact.html" class="nav-link-item">Contact</a>
+  </div>
+
+  <div class="desktop-actions" style="display: flex; align-items: center; gap: 1.5rem;">
+    <a href="auth.html" style="color: #FFF; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 0.4rem 1.2rem; border: 2px solid rgba(255,255,255,0.3); border-radius: 99px; transition: background 0.3s, border-color 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='#FFF';" onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(255,255,255,0.3)';">Log In</a>
+    <button style="background: #FFF; color: #000000; border: none; padding: .5rem 1.2rem; border-radius: 99px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: transform 0.2s;" onclick="window.location.href='sponsor.html'">Get Started</button>
+  </div>
+
+  <button class="mobile-menu-btn" onclick="document.getElementById('mobile-menu').style.display = 'flex'" style="display: none; background: transparent; border: none; color: #FFF; font-size: 1.5rem; cursor: pointer;">☰</button>
+</nav>
+
+<div id="mobile-menu" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #000000; z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; font-family: 'Inter', sans-serif;">
+  <button onclick="document.getElementById('mobile-menu').style.display = 'none'" style="position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: #FFF; font-size: 2rem; cursor: pointer;">✕</button>
+  <a href="index.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">Home</a>
+  <a href="features.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">Features</a>
+  <a href="pricing.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">Pricing</a>
+  <a href="events.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">Events</a>
+  <a href="about.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">About</a>
+  <a href="contact.html" style="color: #FFF; text-decoration: none; font-size: 1.8rem; font-weight: 600;">Contact</a>
+  <a href="auth.html" style="color: #E30042; text-decoration: none; font-size: 1.8rem; font-weight: 700; margin-top: 1rem;">Log In / Register</a>
+</div>
+
+<style>
+  .nav-link-item, .nav-link-item:visited, .nav-link-item:active { outline: none; color: rgba(255,255,255,.8); text-decoration: none; font-size: 1.1rem; font-weight: 500; transition: color .3s; }
+  .nav-link-item:hover { color: #FFF; }
+  @media (max-width: 900px) {
+    .desktop-nav, .desktop-actions { display: none !important; }
+    .mobile-menu-btn { display: block !important; }
+  }
+</style>
+
+
+
+
+
+<div class="hero-section">
+  <div class="hero-bg" id="heroBg"></div>
+  <h1 class="hero-title" id="heroTitle">Everything you need.<br>Nothing you don't.</h1>
+  <p class="hero-sub" id="heroSub">A beautifully engineered suite of tools designed to make running world-class events feel completely effortless.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-container" id="timelineContainer">
+  <div class="timeline-left">
+    <div class="sticky-wrapper" id="stickyNav">
+      <h2 class="timeline-title">The Perfect Attendee Journey</h2>
+      <p class="timeline-desc">From the moment they register to the final post-event survey, ConferEase orchestrates every touchpoint with precision.</p>
+    </div>
+  </div>
+  
+  <div class="timeline-right">
+    
+    <div class="timeline-step step-1">
+      <div class="step-number">01</div>
+      <h3>Frictionless Ticketing</h3>
+      <p>Custom registration flows, tiered pricing, and instant QR code delivery. Completely white-labeled for your brand.</p>
+      <div class="step-image">
+        <img src="assets/step1.webp" alt="Registration">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-2">
+      <div class="step-number">02</div>
+      <h3>Smart Schedule Builder</h3>
+      <p>Drag-and-drop agenda building. Auto-resolve conflicts, assign rooms, and instantly publish updates to the attendee mobile app.</p>
+      <div class="step-image">
+        <img src="assets/step2.webp" alt="Schedule">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-3">
+      <div class="step-number">03</div>
+      <h3>Immersive Networking</h3>
+      <p>AI-powered matchmaking, 1-on-1 video rooms, and interactive sponsor booths to keep audiences engaged anywhere in the world.</p>
+      <div class="step-image">
+        <img src="assets/step3.webp" alt="Networking">
+      </div>
+    </div>
+    
+    <div class="timeline-step step-4">
+      <div class="step-number">04</div>
+      <h3>Deep Analytics</h3>
+      <p>Real-time heatmaps, drop-off rates, and sponsor ROI tracking. Prove the value of your event with gorgeous exportable reports.</p>
+      <div class="step-image">
+        <img src="assets/step4.webp" alt="Analytics">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BENTO GRID -->
+<div class="bento-section">
+  <div class="bento-header">
+    <h2>Venue & Logistics Suite</h2>
+    <p>Powerful tools running quietly in the background.</p>
+  </div>
+  
+  <div class="bento-grid">
+    
+    <div class="bento-item large bento-anim">
+      <div class="bento-bg" style="background: url('assets/unsplash_4c9456d4.webp');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🏢</div>
+        <h3 style="font-size: 1.8rem; max-width: 400px; margin-bottom: 1.5rem;">Interactive Room Mapping.</h3>
+        <p style="font-size: 1.05rem; max-width: 400px;">Visual floor plans with capacity tracking, equipment inventory, and real-time occupancy monitoring.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim">
+      <div class="bento-bg" style="background: url('assets/unsplash_d44d7ac3.webp');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🎫</div>
+        <h3>Badge Printing</h3>
+        <p>Custom badge design with QR check-in integration. Bulk print or on-demand.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim" style="border: 1px solid rgba(16,185,129,0.3); color: var(--white);">
+      <div class="bento-bg" style="background: url('assets/unsplash_977a56ec.webp');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">📧</div>
+        <h3>Email Campaigns</h3>
+        <p>Drag-and-drop email builder with A/B testing and automated sequences.</p>
+      </div>
+    </div>
+
+    <div class="bento-item wide bento-anim">
+      <div class="bento-bg" style="background: url('assets/unsplash_c48acf87.webp');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🎤</div>
+        <h3>Speaker Portal</h3>
+        <p>A self-serve hub for speakers to upload headshots, bios, and slide decks. Automatically syncs with your agenda.</p>
+      </div>
+    </div>
+    
+    <div class="bento-item bento-anim">
+      <div class="bento-bg" style="background: url('assets/unsplash_d5448d97.webp');"></div>
+      <div class="bento-content">
+        <div class="bento-icon">🏆</div>
+        <h3>Certificates</h3>
+        <p>Auto-generate and distribute digital certificates to attendees instantly post-event.</p>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-title">Run your best event yet.</h2>
+  <a href="auth.html" class="cta-btn">Start Building for Free</a>
+</div>
+
+<footer style="background: #000; color: #FFFFFF; padding: 0; border-top: 1px solid rgba(255,255,255,0.05); font-family: 'Inter', sans-serif;">
+  <style>
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 3rem 5% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 3rem; align-items: start; }
+    .footer-brand { text-align: left; padding-top: 0; margin-top: -28px; }
+    .footer-brand img { height: 80px; border-radius: 6px; margin-bottom: 0.5rem; display: block; }
+    .footer-brand p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; max-width: 280px; margin: 0; }
+    .footer-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .footer-social a { color: rgba(255,255,255,0.7); transition: color 0.3s; }
+    .footer-social a:hover { color: #E30042; }
+    .footer-links h4 { font-weight: 700; margin: 0 0 1.5rem 0; font-size: 1.1rem; color: #FFFFFF; }
+    .footer-links a { display: block; color: rgba(255,255,255,0.7); text-decoration: none; margin-bottom: 0.8rem; font-size: 0.95rem; transition: color .3s; }
+    .footer-links a:hover { color: #E30042; }
+    .footer-subscribe h4 { font-weight: 700; margin: 0 0 1.5rem 0; font-size: 1.1rem; color: #FFFFFF; }
+    .footer-subscribe p { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin: 0 0 1.5rem 0; line-height: 1.5; }
+    .footer-subscribe input[type="email"] { padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #FFF; font-size: 0.9rem; width: 100%; outline: none; box-sizing: border-box; margin-bottom: 1rem; }
+    .footer-subscribe button { background: #E30042; color: #FFFFFF; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: all .3s; }
+    .footer-subscribe button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .footer-bottom { text-align: center; padding: 2rem 0 0; margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-brand { text-align: center; margin-top: 0 !important; align-items: center; display: flex; flex-direction: column; }
+      .footer-brand img { margin: 0 auto 1rem !important; display: block; }
+      .footer-brand p { margin: 0 auto; text-align: center; }
+      .footer-social { justify-content: center; }
+      .footer-subscribe input[type="email"] { width: 100%; }
+      .footer-links { text-align: center; }
+      .footer-subscribe { text-align: center; }
+    }
+  </style>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img class="footer-logo" src="assets/logo.webp" alt="Stackly Logo"></a>
+        <p>The ultimate event management platform. We empower organizers by providing a single, seamless, beautifully designed platform for any scale.</p>
+        <div class="footer-social">
+          <a href="404.html" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="404.html" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a href="404.html" aria-label="X"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg></a>
+          <a href="404.html" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          <a href="404.html" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="events.html">Events</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support Us</h4>
+        <a href="404.html">Help Centre</a>
+        <a href="404.html">Live Chat</a>
+        <a href="404.html">API Docs</a>
+        <a href="404.html">Status Page</a>
+        <a href="404.html">Community Forum</a>
+        <a href="404.html">Contact Support</a>
+      </div>
+      <div class="footer-subscribe">
+        <h4>Subscribe</h4>
+        <p>Get the latest updates, tips, and event trends directly to your inbox.</p>
+        <form onsubmit="return handleFooterSubscribe(event)">
+          <input type="email" id="footer-email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="subMsg" style="display:none; margin-top: 10px; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; width: 100%; box-sizing: border-box; border: 1px solid transparent;"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Stackly Pvt. Ltd. All rights reserved. &middot; Made with &hearts; in India
+    </div>
+  </div>
+</footer>
+
+<script>
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Hero animations
+    gsap.to('#heroTitle', { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.2 });
+    gsap.to('#heroSub', { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.4 });
+
+    // Timeline animations
+    gsap.utils.toArray('.timeline-step').forEach(step => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top center',
+        end: 'bottom center',
+        toggleClass: 'active'
+      });
+    });
+
+    // Bento grid animations
+    gsap.utils.toArray('.bento-anim').forEach(item => {
+      gsap.from(item, {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: item,
+          start: "top 85%"
+        }
+      });
+    });
+  }
+
+  // Footer Subscribe Validation & Refresh
+  function handleFooterSubscribe(e) {
+    e.preventDefault();
+    const email = document.getElementById('footer-email').value;
+    const errorMsg = document.getElementById('subMsg');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errorMsg.textContent = "Please enter a valid email address.";
+      errorMsg.style.display = "block";
+      errorMsg.style.background = "rgba(227,0,66,0.1)";
+      errorMsg.style.borderColor = "rgba(227,0,66,0.3)";
+      errorMsg.style.color = "#E30042";
+    } else {
+      errorMsg.textContent = "✓ Subscribed successfully!";
+      errorMsg.style.display = "block";
+      errorMsg.style.background = "rgba(16,185,129,0.1)";
+      errorMsg.style.borderColor = "rgba(16,185,129,0.3)";
+      errorMsg.style.color = "#10B981";
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    }
+    return false;
+  }
+</script>
+
+
+</body>
+</html>

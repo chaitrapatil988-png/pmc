@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConferEase - Page Not Found</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #FFF;
+      background: url('assets/dashboard.webp') center/cover no-repeat fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(227,0,66,0.2) 150%);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .content-box {
+      position: relative;
+      z-index: 10;
+      background: rgba(15, 15, 15, 0.6);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 4rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 40px rgba(227,0,66,0.1);
+      max-width: 600px;
+      width: 90%;
+    }
+    h1 { font-family: 'Playfair Display', serif; font-size: 6rem; color: #E30042; margin-bottom: 0.5rem; line-height: 1; }
+    p { font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; font-weight: 500; }
+    
+    .btn-container { display: flex; gap: 1rem; justify-content: center; }
+    .btn {
+      text-decoration: none; padding: 1rem 2rem; border-radius: 12px; font-weight: 700; font-size: 1rem;
+      transition: all 0.3s; cursor: pointer; display: inline-block; border: none; font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, #E30042, #FF3366); color: #FFF; box-shadow: 0 10px 25px rgba(227,0,66,0.3); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(227,0,66,0.4); }
+    
+    .btn-secondary { background: rgba(255,255,255,0.05); color: #FFF; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); border-color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 600px) {
+      .content-box { padding: 2.5rem 1.5rem; width: 92%; }
+      h1 { font-size: 4rem; }
+      p { font-size: 1rem; margin-bottom: 2rem; line-height: 1.5; }
+      .btn-container { flex-direction: column; gap: 0.8rem; }
+      .btn { width: 100%; padding: 1.2rem; display: flex; align-items: center; justify-content: center; }
+    }
+  
+  h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .cta-title { color: var(--gold) !important; }
+</style>
+</head>
+<body>
+  <div class="content-box">
+    <h1>404</h1>
+    <p>Oops! We couldn't find the page you were looking for.</p>
+    <div class="btn-container">
+      <button onclick="history.back()" class="btn btn-secondary">← Go Back</button>
+      <a href="index.html" class="btn btn-primary">Return to Home</a>
+    </div>
+  </div>
+</body>
+</html>
